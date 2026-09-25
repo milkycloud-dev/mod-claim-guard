@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+group = 'io.github.milkycloud-dev'
+version = '2.0.0'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url = 'https://maven.enginehub.org/repo/' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
+    compileOnly 'com.sk89q.worldedit:worldedit-bukkit:7.3.8'
+    compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.12'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.named('jar', Jar) {
+    archiveFileName = "${rootProject.name}-${project.version}.jar"
+}

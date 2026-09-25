@@ -1,0 +1,96 @@
+# ModClaimGuard 2.0
+#
+# Плагин отбивает применение гриф-способных предметов там, где игрок не имеет
+# права строить по WorldGuard. Смысл в том, чтобы остановить предмет ДО того,
+# как отработает логика мода: WorldGuard модовые действия не видит вообще,
+# потому что мод меняет блоки напрямую, минуя события Bukkit.
+#
+# Весь код работает на главном потоке сервера и только по событиям игрока.
+# Никаких периодических задач, никаких обращений к миру из сетевых потоков.
+
+# Сообщение при отказе. Цвета через &.
+deny-message: "&cЭй! &7Полегче, здесь чужая территория."
+
+# Не спамить одному игроку чаще, чем раз в столько миллисекунд.
+deny-cooldown-ms: 3000
+
+# На сколько блоков смотреть лучом, когда игрок кликает в воздух и цели нет.
+# Обращение к миру, но только по загруженным чанкам вокруг игрока.
+ray-distance: 6.0
+
+# Для предметов из ranged-items дополнительно проверяются точки вдоль взгляда:
+# это ловит выстрел или луч через забор в чужой участок. Мир при этом не
+# трогается вообще, у WorldGuard спрашиваются только координаты.
+# 0 отключает проверку.
+ranged-check-distance: 24.0
+ranged-check-step: 3.0
+
+# Ничего не отменять, только писать в лог, что было бы отменено.
+# Удобно, чтобы обкатать списки предметов на живом сервере без риска.
+dry-run: false
+
+# Писать в лог каждый отказ (кто, чем, где).
+log-denials: true
+
+# Что делать, если WorldGuard недоступен или запрос к нему упал:
+#   true  - пропускать действие (сервер играбелен, защиты нет)
+#   false - запрещать действие с гриф-предметами (защита есть, игроки ругаются)
+# В любом случае в консоль раз в минуту падает громкая ошибка.
+fail-open: true
+
+# Отдельные проверки. Обе дешёвые, срабатывают редко.
+guard:
+  # Снаряды из force-deny-entities: запрет запуска изнутри чужого привата и
+  # отмена попадания в чужой приват. Закрывает стрельбу из-за забора.
+  projectiles: true
+  # Рост дерева от костной муки через границу чужого участка.
+  structure-grow: true
+
+# Что делать с модовыми предметами, которых нет ни в одном списке ниже:
+#   deny  - считать гриф-способными (безопасно, но строго)
+#   allow - пропускать
+unknown-modded-items: deny
+
+# Белый список: побеждает все остальные правила, включая force-deny-items.
+# Сюда добавлять ложные срабатывания, а не выключать защиту целиком.
+# Формат: "namespace:id" или "namespace:*" на весь мод.
+allow-items: []
+
+# Всегда запрещать в чужом привате, даже если правила выше сказали бы иначе.
+force-deny-items:
+  - twilightforest:moonworm_queen
+  - twilightforest:magic_map
+  - twilightforest:ore_magnet
+  - twilightforest:crumble_horn
+  - twilightforest:transformation_powder
+  - twilightforest:peacock_feather_fan
+  - create:handheld_worldshaper
+  - create:potato_cannon
+  - create:extendo_grip
+  - supplementaries:slingshot
+  - supplementaries:cannon
+  - alexsmobs:lava_bottle
+  - alexsmobs:hemolymph_sac
+  - travelersbackpack:hose
+
+# Предметы, действующие на расстоянии. Для них включается проверка точек
+# вдоль взгляда (ranged-check-distance).
+ranged-items:
+  - create:potato_cannon
+  - supplementaries:slingshot
+  - supplementaries:cannon
+  - twilightforest:ore_magnet
+  - twilightforest:crumble_horn
+  - twilightforest:peacock_feather_fan
+  - twilightforest:transformation_powder
+  - create:handheld_worldshaper
+  - alexsmobs:lava_bottle
+
+# Сущности, которые нельзя ставить и которыми нельзя стрелять в чужой приват.
+force-deny-entities:
+  - twilightforest:moonworm
+  - twilightforest:thrown_block
+  - twilightforest:nature_bolt
+  - create:potato_projectile
+  - supplementaries:cannonball
+  - supplementaries:slingshot_projectile

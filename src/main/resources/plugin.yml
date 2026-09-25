@@ -1,0 +1,22 @@
+name: ModClaimGuard
+version: 2.0.0
+main: com.notebuns.modclaimguard.ModClaimGuard
+api-version: '1.21'
+author: milkycloud-dev
+website: https://github.com/milkycloud-dev/mod-claim-guard
+description: Keeps modded griefing items out of WorldGuard regions where the player cannot build. Main thread only.
+# depend, а не softdepend: без WorldGuard плагин защищать не может, и лучше громко
+# не запуститься, чем молча пропускать всё подряд.
+depend: [WorldEdit, WorldGuard]
+commands:
+  modclaimguard:
+    description: Управление ModClaimGuard
+    aliases: [mcg]
+    usage: /mcg <reload|status|check>
+permissions:
+  modclaimguard.bypass:
+    description: Не проверять этого игрока
+    default: op
+  modclaimguard.admin:
+    description: Команды ModClaimGuard
+    default: op
