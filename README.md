@@ -1,3 +1,5 @@
+> **Source-Available Portfolio (All Rights Reserved)** — Source code is publicly visible solely for technical portfolio review and authorship verification (milkydev.xyz / Inflexus.world). Copying, compiling for deployment, running on third-party servers, redistribution, and AI/LLM-assisted adaptation are prohibited. [Full terms](https://inflexus.world/abuse).
+
 <p align="center"><img src="assets/icon.png" width="128" height="128" alt="ModClaimGuard icon"></p>
 
 <h1 align="center">ModClaimGuard</h1>
@@ -6,7 +8,6 @@
 
 <p align="center">
   <a href="https://github.com/milkycloud-dev/mod-claim-guard/actions/workflows/build.yml"><img src="https://github.com/milkycloud-dev/mod-claim-guard/actions/workflows/build.yml/badge.svg" alt="Build"></a>
-  <a href="https://github.com/milkycloud-dev/mod-claim-guard/releases/latest"><img src="https://img.shields.io/github/v/release/milkycloud-dev/mod-claim-guard" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-proprietary-lightgrey" alt="License: proprietary"></a>
 </p>
 
@@ -42,13 +43,6 @@ An item is grief-capable in this order: `allow-items` wins, then `force-deny-ite
 - Bukkit, Spigot or Paper API 1.21, on a hybrid core with mods. On a plain Paper server the plugin has little to do.
 - WorldEdit and WorldGuard 7. They are hard dependencies: without WorldGuard the plugin refuses to start instead of silently letting everything through.
 
-### Installation
-
-1. Download `mod-claim-guard-<version>.jar` from [Releases](https://github.com/milkycloud-dev/mod-claim-guard/releases) and put it into `plugins/`.
-2. Start the server. `plugins/ModClaimGuard/config.yml` is created with a starter list for Twilight Forest, Create, Supplementaries, Alex's Mobs and Traveler's Backpack.
-3. Optionally turn on `dry-run: true` for a day. Every denial is then only written to the log, which shows false positives before players see them.
-4. Adjust the lists and run `/mcg reload`.
-
 ### Configuration
 
 | Key | Default | Meaning |
@@ -78,10 +72,6 @@ Items and entities are written as `namespace:id`, or `namespace:*` for a whole m
 | `/mcg reload` | `modclaimguard.admin` | reload the config |
 | none | `modclaimguard.bypass` (op) | skip all checks for this player |
 
-### Releases
-
-Every tag `v*` is built by GitHub Actions from this source and published in [Releases](../../releases). The build log of each release is public, so every jar can be traced to its commit.
-
 ### Design notes
 
 - Everything runs on the main thread and only in response to a player action. There are no scheduled tasks and no packet listeners. Version 1.0 read inventories and ray traces from the Netty thread, which could deadlock with a blocking chunk load. 2.0 removed that path completely.
@@ -100,7 +90,8 @@ Every tag `v*` is built by GitHub Actions from this source and published in [Rel
 
 ### License
 
-Proprietary, all rights reserved. Official release binaries may be run unmodified on servers you operate. Copying, modifying or redistributing the code or the binaries requires written permission. Full terms: [LICENSE](LICENSE).
+View only. See [LICENSE](LICENSE) and [upstream notices](NOTICE-PATCHES.md).
+
 
 <a id="русский"></a>
 
@@ -132,13 +123,6 @@ ModClaimGuard закрывает эту дыру с другой стороны.
 - API Bukkit, Spigot или Paper 1.21 на гибридном ядре с модами. На обычном Paper плагину почти нечего делать.
 - WorldEdit и WorldGuard 7. Это жёсткие зависимости: без WorldGuard плагин не запускается, а не пропускает всё молча.
 
-### Установка
-
-1. Скачать `mod-claim-guard-<версия>.jar` из [Releases](https://github.com/milkycloud-dev/mod-claim-guard/releases) и положить в `plugins/`.
-2. Запустить сервер. Появится `plugins/ModClaimGuard/config.yml` со стартовым списком для Twilight Forest, Create, Supplementaries, Alex's Mobs и Traveler's Backpack.
-3. По желанию включить `dry-run: true` на сутки. Все отказы тогда только пишутся в лог, и ложные срабатывания видны раньше, чем их увидят игроки.
-4. Поправить списки и выполнить `/mcg reload`.
-
 ### Настройки
 
 | Ключ | По умолчанию | Назначение |
@@ -168,10 +152,6 @@ ModClaimGuard закрывает эту дыру с другой стороны.
 | `/mcg reload` | `modclaimguard.admin` | перечитать конфиг |
 | нет | `modclaimguard.bypass` (op) | не проверять этого игрока |
 
-### Релизы
-
-Каждый тег `v*` собирается из этих исходников в GitHub Actions и публикуется в [Releases](../../releases). Лог сборки каждого релиза открыт, так что любой jar можно сверить с его коммитом.
-
 ### Устройство
 
 - Весь код работает на главном потоке и только в ответ на действие игрока. Периодических задач и перехвата пакетов нет. Версия 1.0 читала инвентарь и пускала лучи из потока Netty, что могло кончиться взаимной блокировкой с загрузкой чанка. В 2.0 этого пути нет совсем.
@@ -190,4 +170,4 @@ ModClaimGuard закрывает эту дыру с другой стороны.
 
 ### Лицензия
 
-Проприетарная, все права защищены. Официальные сборки из релизов можно запускать без изменений на своих серверах. Копировать, изменять и распространять код или сборки можно только с письменного разрешения. Полный текст: [LICENSE](LICENSE).
+Только для ознакомления. См. [условия](LICENSE) и [права авторов исходных компонентов](NOTICE-PATCHES.md).

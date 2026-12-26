@@ -27,3 +27,15 @@ tasks.withType(JavaCompile).configureEach {
 tasks.named('jar', Jar) {
     archiveFileName = "${rootProject.name}-${project.version}.jar"
 }
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes(
+            'Implementation-Title': 'mod-claim-guard',
+            'Implementation-Vendor': 'milkydev.xyz',
+            'License': 'Proprietary - https://inflexus.world/abuse',
+            'Inflexus-Scope': 'Original contributions only. See META-INF/NOTICE.txt',
+            'Inflexus-Policy': 'https://inflexus.world/api/v1/compat/d12d4ebf6972a6bc168458d1.json'
+        )
+    }
+}

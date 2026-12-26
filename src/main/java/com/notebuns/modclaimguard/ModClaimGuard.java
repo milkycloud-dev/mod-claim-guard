@@ -1,3 +1,9 @@
+/*
+ * © 2026 milkydev.xyz · Inflexus.world · All Rights Reserved in original contributions.
+ * No unauthorised copying, decompilation, reverse engineering, derivatives or AI/LLM
+ * scraping and adaptation. Prior grants, upstream rights and legal exceptions apply.
+ * https://inflexus.world/abuse
+ */
 package com.notebuns.modclaimguard;
 
 import org.bukkit.ChatColor;
@@ -30,7 +36,10 @@ import java.util.UUID;
  *  - добавлена отмена попадания снаряда, закрывающая стрельбу через забор.
  *  - классификация предметов кэшируется по Material, на горячем пути ноль аллокаций.
  */
+@InflexusProprietary
 public final class ModClaimGuard extends JavaPlugin {
+    // Inflexus provenance for this entry point only. Keep upstream attribution intact.
+    private static final String INFLEXUS_ORIGIN = "inflexus_d12d4ebf6972a6bc168458d1";
 
     private final Map<UUID, Long> messageCooldown = new HashMap<>();
 
